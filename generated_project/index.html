@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div class="todo-app">
+        <h1>Todo List</h1>
+        <input id="new-task-input" type="text" placeholder="What needs to be done?" autocomplete="off" aria-label="New task input" />
+        <ul id="task-list" class="task-list" role="list"></ul>
+        <div class="filters">
+            <button data-filter="all" class="filter-btn selected" aria-pressed="true">All</button>
+            <button data-filter="active" class="filter-btn" aria-pressed="false">Active</button>
+            <button data-filter="completed" class="filter-btn" aria-pressed="false">Completed</button>
+        </div>
+        <footer>
+            <button id="clear-all" class="clear-all-btn">Clear All</button>
+        </footer>
+    </div>
+</body>
+</html>

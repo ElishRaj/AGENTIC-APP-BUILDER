@@ -1,0 +1,248 @@
+/* ------------------------------------------------------------
+   Todo App – Visual Design & Responsive Layout
+   ------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------
+   Root Variables – colors, fonts, spacing
+   ------------------------------------------------------------------ */
+:root {
+  /* Colors */
+  --color-bg: #f9fafb;               /* Light page background */
+  --color-surface: #ffffff;          /* Card / container background */
+  --color-primary: #4a90e2;          /* Accent (buttons, highlights) */
+  --color-primary-dark: #357ab8;     /* Darker accent for hover/focus */
+  --color-text: #333333;             /* Primary text */
+  --color-muted: #777777;            /* Muted / secondary text */
+  --color-completed: #999999;        /* Completed task text */
+  --color-delete: #e74c3c;           /* Delete button */
+  --color-delete-hover: #c0392b;     /* Delete hover */
+
+  /* Font */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-size-base: 1rem;            /* 16px */
+  --font-size-lg: 1.25rem;           /* 20px */
+  --font-size-sm: 0.875rem;          /* 14px */
+
+  /* Spacing */
+  --space-xs: 0.25rem;   /* 4px */
+  --space-sm: 0.5rem;    /* 8px */
+  --space-md: 1rem;      /* 16px */
+  --space-lg: 1.5rem;    /* 24px */
+  --space-xl: 2rem;      /* 32px */
+}
+
+/* ------------------------------------------------------------------
+   Global Reset & Base Styles
+   ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%; /* 16px */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: var(--space-lg) var(--space-md);
+}
+
+h1 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-md);
+  text-align: center;
+  color: var(--color-primary);
+}
+
+/* ------------------------------------------------------------------
+   .todo-app – main container
+   ------------------------------------------------------------------ */
+.todo-app {
+  background-color: var(--color-surface);
+  max-width: 600px;
+  width: 100%;
+  padding: var(--space-lg) var(--space-md);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ------------------------------------------------------------------
+   Input field – #new-task-input
+   ------------------------------------------------------------------ */
+#new-task-input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-base);
+  border: 2px solid var(--color-muted);
+  border-radius: 4px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+#new-task-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+}
+
+/* ------------------------------------------------------------------
+   Task List – ul#task-list & li items
+   ------------------------------------------------------------------ */
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.task-list li {
+  background-color: var(--color-bg);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-muted);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.task-list li:hover {
+  background-color: #f1f3f5;
+}
+
+.task-list li.completed {
+  color: var(--color-completed);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+/* Delete button – expected to be injected by JS */
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--color-delete);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: var(--space-xs);
+  line-height: 1;
+  transition: color 0.2s ease-in-out;
+}
+
+.delete-btn:hover,
+.delete-btn:focus {
+  color: var(--color-delete-hover);
+}
+
+/* ------------------------------------------------------------------
+   Filter Bar – .filters & .filter-btn
+   ------------------------------------------------------------------ */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.filter-btn {
+  background: none;
+  border: 1px solid var(--color-muted);
+  border-radius: 4px;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+
+.filter-btn:hover,
+.filter-btn:focus {
+  background-color: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary-dark);
+}
+
+.filter-btn.selected {
+  background-color: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary-dark);
+}
+
+/* ------------------------------------------------------------------
+   Footer – Clear All button
+   ------------------------------------------------------------------ */
+footer {
+  margin-top: var(--space-md);
+  text-align: center;
+}
+
+.clear-all-btn {
+  background-color: var(--color-delete);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.clear-all-btn:hover,
+.clear-all-btn:focus {
+  background-color: var(--color-delete-hover);
+}
+
+/* ------------------------------------------------------------------
+   Responsive Adjustments – Mobile (≤600px)
+   ------------------------------------------------------------------ */
+@media (max-width: 600px) {
+  body {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .todo-app {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  h1 {
+    font-size: 1.5rem; /* slightly smaller */
+  }
+
+  #new-task-input {
+    font-size: var(--font-size-sm);
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .task-list li {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--font-size-sm);
+  }
+
+  .filter-btn {
+    padding: var(--space-xxs, 0.125rem) var(--space-xs);
+    font-size: var(--font-size-sm);
+  }
+
+  .clear-all-btn {
+    font-size: var(--font-size-sm);
+    padding: var(--space-xxs, 0.125rem) var(--space-xs);
+  }
+}
